@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edge-llm-profiles"
+version = "0.1.0"
+description = "Hardware-aware local LLM model recommendation profiles for VRAM, RAM, context and quantization constraints."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "piolpro"}]
+
+[project.scripts]
+edge-llm-profiles = "edge_llm_profiles.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
