@@ -40,6 +40,12 @@ def score_profile(profile, vram_gib, ram_gib=None, context=8192):
 
 
 def recommend(vram_gib, ram_gib=None, context=8192, profiles=None):
+    if not math.isfinite(vram_gib) or vram_gib < 0:
+        raise ValueError('VRAM must be finite and non-negative')
+    if ram_gib is not None and (not math.isfinite(ram_gib) or ram_gib <= 0):
+        raise ValueError('RAM must be finite and positive')
+    if context <= 0:
+        raise ValueError('context must be positive')
     rows = [score_profile(profile, vram_gib, ram_gib, context) for profile in (profiles or PROFILES)]
     rows.sort(key=lambda x: -x["score"])
     for rank, row in enumerate(rows, 1):
