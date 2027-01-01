@@ -19,5 +19,10 @@ class ProfileTests(unittest.TestCase):
         self.assertIn("rationale", row)
         self.assertTrue(row["fits_vram"])
 
+    def test_invalid_limits(self):
+        for args in [(float("nan"), None, 1), (-1, None, 1), (12, float("inf"), 1), (12, 16, -8192)]:
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                recommend(*args)
+
 if __name__ == "__main__":
     unittest.main()

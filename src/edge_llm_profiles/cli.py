@@ -17,7 +17,10 @@ def main(argv=None):
     if args.command == "list":
         print(json.dumps(PROFILES, indent=2))
     else:
-        rows = recommend(args.vram, args.ram, args.context)
+        try:
+            rows = recommend(args.vram, args.ram, args.context)
+        except ValueError as exc:
+            parser.error(str(exc))
         print(json.dumps(rows, indent=2) if args.json else markdown_table(rows))
     return 0
 
